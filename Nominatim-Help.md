@@ -12,7 +12,7 @@ sudo -u postgres createuser -s root
 Accessing Postgres
 
 ```
-sudo -u postgres -i
+psql
 ```
 
 Creating Database
@@ -23,6 +23,11 @@ create database nominatim;
 Dropping Database:
 ```
 drop database nominatim;
+```
+
+Exit postgress
+```
+\q
 ```
 
 Let Apache access data:
