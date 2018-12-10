@@ -38,9 +38,7 @@ export USERHOME=/srv/nominatim
 sudo service apache2 stop
 sudo service postgresql restart
 sudo -u postgres psql
-postgres=# drop database nominatin;
-postgres=# create database nominatim;```
-
+postgres=# drop database nominatim;
 
 ```
 Modify nominatim permisions.
