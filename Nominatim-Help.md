@@ -30,7 +30,18 @@ Exit postgress
 \q
 ```
 
-Let Apache access data:
+Update maps:
+```
+
+export USERNAME=nominatim
+export USERHOME=/srv/nominatim
+sudo service apache2 stop
+sudo service postgresql restart
+sudo -u postgres psql
+postgres=# drop database nominatin;
+postgres=# create database nominatim;```
+
+Modify nominatim permisions.
 ```
 sudo -u postgres psql nominatim
 GRANT usage ON SCHEMA public TO "www-data";
