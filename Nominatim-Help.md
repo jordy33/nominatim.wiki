@@ -131,10 +131,11 @@ sudo tee settings/local.php << EOF
  @define('CONST_Website_BaseURL', '/nominatim/');
 EOF
 ```
-Nominatim is installed, but first you need download the databases in order to use it
-Nominatim will be installed at http://localhost/nominatim
+At this point Nominatim is installed, but first you need download the databases in order to use it.
 
-Download Mexico and US maps
+Nominatim will be acessed at http://localhost/nominatim
+
+### Download Mexico and US maps
 ```
 sudo mkdir /srv/nominatim/Nominatim-3.2.0/merge
 cd /srv/nominatim/Nominatim-3.2.0/merge
