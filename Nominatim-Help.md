@@ -53,13 +53,6 @@ Restart the postgresql service after updating this config file.
 ```
 sudo systemctl restart postgresql
 ```
-Install Maps tools
-```
-sudo apt-get install osmctools
-```
-
-Missing Nominatim setup commands:
-
 Mimic postgress user:
 
 ```
@@ -135,8 +128,10 @@ At this point Nominatim is installed, but first you need download the databases 
 
 Nominatim will be acessed at http://localhost/nominatim
 
-### Download Mexico and US maps
+### Download Mexico and USA maps
+
 ```
+sudo apt-get install osmctools
 sudo mkdir /srv/nominatim/Nominatim-3.2.0/merge
 cd /srv/nominatim/Nominatim-3.2.0/merge
 sudo wget https://download.geofabrik.de/north-america/mexico-latest.osm.pbf
