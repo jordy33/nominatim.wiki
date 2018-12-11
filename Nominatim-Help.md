@@ -1,5 +1,9 @@
 ### Welcome to the Nominatim wiki!
 
+Install Maps tools
+```
+apt-get install osmctools
+```
 
 Missing Nominatim setup commands:
 
@@ -31,7 +35,14 @@ sudo -u postgres psql
 postgres=# drop database nominatim;
 /q
 ```
-
+Create maps
+```
+cd /srv/nominatim/Nominatim-3.2.0/data
+sudo wget https://download.geofabrik.de/north-america/us-west-latest.osm.pbf
+sudo wget https://download.geofabrik.de/north-america/us-south-latest.osm.pbf
+sudo wget https://download.geofabrik.de/north-america/us-midwest-latest.osm.pbf
+sudo wget https://download.geofabrik.de/north-america/us-northeast-latest.osm.pbf
+```
 Initial import of the data
 To execute importing command you must change the directory to the build directory
 ```
