@@ -60,13 +60,13 @@ apt-get install osmctools
 
 Missing Nominatim setup commands:
 
-The creation of root user in Postgres:
+Mimic postgress user:
 
 ```
-sudo -u postgres createuser -s root
+sudo -u postgres -i
 ```
 
-Accessing Postgres
+Check Postgres (if tune was right)
 
 ```
 psql
