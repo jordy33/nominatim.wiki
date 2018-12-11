@@ -1,4 +1,18 @@
-### Welcome to the Nominatim wiki!
+## Nominatim
+### PostgreSQL tuning
+```
+sudo vim /etc/postgresql/10/main/postgresql.conf 
+```
+Modify for 4 Gb in Memory
+```
+shared_buffers = 500MB
+maintenance_work_mem = 2500MB
+work_mem = 12MB
+effective_cache_size = 4GB
+synchronous_commit = off
+checkpoint_timeout = 2min
+checkpoint_completion_target = 0.6
+```
 
 Install Maps tools
 ```
