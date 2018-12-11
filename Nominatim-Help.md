@@ -52,7 +52,7 @@ sudo osmconvert us-midwest-latest.osm.pbf -o=midwest.o5m
 sudo osmconvert us-northeast-latest.osm.pbf -o=northeast.o5m
 sudo osmconvert mexico.o5m west.o5m south.o5m midwest.o5m northeast.o5m -o=us-mexico.o5m
 sudo osmconvert us-mexico.o5m -o=us-mexico.osm.pbf
-sudo cp us-mexico ../build/.
+sudo cp us-mexico.osm.pbf ../build/.
 rm *
 ```
 
@@ -60,7 +60,7 @@ Initial import of the data
 To execute importing command you must change the directory to the build directory
 ```
 cd /srv/nominatim/Nominatim-3.2.0/build
-sudo ./utils/setup.php --osm-file mexico-latest.osm.pbf --all 
+sudo ./utils/setup.php --osm-file us-mexico.osm.pbf --all 
 ```
 
 Modify nominatim permisions.
