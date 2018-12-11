@@ -49,7 +49,10 @@ synchronous_commit = off
 checkpoint_timeout = 2min
 checkpoint_completion_target = 0.6
 ```
-
+Restart the postgresql service after updating this config file.
+```
+sudo systemctl restart postgresql
+```
 Install Maps tools
 ```
 apt-get install osmctools
