@@ -35,14 +35,27 @@ sudo -u postgres psql
 postgres=# drop database nominatim;
 /q
 ```
-Create maps
+Download Mexico and US maps
 ```
-cd /srv/nominatim/Nominatim-3.2.0/data
+sudo mkdir /srv/nominatim/Nominatim-3.2.0/merge
+cd /srv/nominatim/Nominatim-3.2.0/merge
+sudo wget https://download.geofabrik.de/north-america/mexico-latest.osm.pbf
 sudo wget https://download.geofabrik.de/north-america/us-west-latest.osm.pbf
 sudo wget https://download.geofabrik.de/north-america/us-south-latest.osm.pbf
 sudo wget https://download.geofabrik.de/north-america/us-midwest-latest.osm.pbf
 sudo wget https://download.geofabrik.de/north-america/us-northeast-latest.osm.pbf
+
+sudo osmconvert mexico-latest.osm.pbf -o=mexico.o5m
+sudo osmconvert us-west-latest.osm.pbf -o=west.o5m
+sudo osmconvert us-south-latest.osm.pbf -o=south.o5m
+sudo osmconvert us-midwest-latest.osm.pbf -o=midwest.o5m
+sudo osmconvert us-northeast-latest.osm.pbf -o=northeast.o5m
+sudo osmconvert mexico.o5m west.o5m south.o5m midwest.o5m northeast.o5m -o=us-mexico.o5m
+sudo osmconvert us-mexico.o5m -o=us-mexico.osm.pbf
+sudo cp us-mexico ../build/.
+rm *
 ```
+
 Initial import of the data
 To execute importing command you must change the directory to the build directory
 ```
