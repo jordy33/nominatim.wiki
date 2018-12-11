@@ -76,10 +76,34 @@ Exit postgress
 ```
 \q
 ```
+Finally, we need to add two postgres users: one for the user that does the import and another for the webserver which should access the database for reading only:
+```
+sudo -u postgres createuser -s $USERNAME
+sudo -u postgres createuser www-data
+```
+Setting up the Apache Webserver
+You need to create an alias to the website directory in your apache configuration. Add a separate nominatim configuration to your webserver:
+```
+sudo tee /etc/apache2/conf-available/nominatim.conf << EOFAPACHECONF
+<Directory "$USERHOME/Nominatim/build/website">
+  Options FollowSymLinks MultiViews
+  AddType text/html   .php
+  DirectoryIndex search.php
+  Require all granted
+</Directory>
 
+Alias /nominatim $USERHOME/Nominatim/build/website
+EOFAPACHECONF
+```
+### Installing Nominatim
+Building and Configuration
+Get the source code for the release and change into the source directory
 Delete database if already exists.
 ```
 
+```
+dssd
+```
 export USERNAME=nominatim
 export USERHOME=/srv/nominatim
 sudo service apache2 stop
