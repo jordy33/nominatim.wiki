@@ -98,11 +98,8 @@ EOFAPACHECONF
 ### Installing Nominatim
 Building and Configuration
 Get the source code for the release and change into the source directory
-Delete database if already exists.
-```
-
-```
-dssd
+**Delete database if already exists.**
+Commands to delete nominatim database if already exists
 ```
 export USERNAME=nominatim
 export USERHOME=/srv/nominatim
@@ -112,6 +109,31 @@ sudo -u postgres psql
 postgres=# drop database nominatim;
 /q
 ```
+### Installing Nominatim
+Get the source code for the release and change into the source directory
+```
+cd $USERHOME
+sudo wget https://nominatim.org/release/Nominatim-3.2.0.tar.bz2
+sudo tar xf Nominatim-3.2.0.tar.bz2
+cd Nominatim-3.2.0/
+```
+The code must be built in a separate directory. Create this directory, then configure and build Nominatim in there:
+```
+sudo mkdir build
+cd build
+sudo cmake ..
+sudo make
+```
+You need to create a minimal configuration file that tells nominatim where it is located on the webserver:
+```
+sudo tee settings/local.php << EOF
+<?php
+ @define('CONST_Website_BaseURL', '/nominatim/');
+EOF
+```
+Nominatim is installed, but first you need download the databases in order to use it
+Nominatim will be installed at http://localhost/nominatim
+
 Download Mexico and US maps
 ```
 sudo mkdir /srv/nominatim/Nominatim-3.2.0/merge
