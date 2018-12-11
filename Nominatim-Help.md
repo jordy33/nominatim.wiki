@@ -1,4 +1,40 @@
 ## Nominatim
+
+### Create user
+```
+sudo adduser wsgi
+sudo usermod -aG sudo
+```
+### Installing the Required Software
+These instructions expect that you have a freshly installed Ubuntu 18.04.
+Make sure all packages are are up-to-date by running:
+Log with the new user
+```
+sudo apt-get update -qq
+```
+Now you can install all packages needed for Nominatim:
+```
+sudo apt-get install -y build-essential cmake g++ libboost-dev libboost-system-dev \
+                        libboost-filesystem-dev libexpat1-dev zlib1g-dev libxml2-dev\
+                        libbz2-dev libpq-dev libproj-dev \
+                        postgresql-server-dev-10 postgresql-10-postgis-2.4 \
+                        postgresql-contrib-10 \
+                        apache2 php php-pgsql libapache2-mod-php php-pear php-db \
+                        php-intl git
+```
+### Creating Dedicated User Accounts
+```
+sudo useradd -d /srv/nominatim -s /bin/bash -m nominatim
+```
+To be able to copy and paste instructions from this manual, export user name and home directory now like this:
+```
+export USERNAME=nominatim
+export USERHOME=/srv/nominatim
+```
+Make sure that system servers can read from the home directory:
+```
+chmod a+x $USERHOME
+```
 ### PostgreSQL tuning
 ```
 sudo vim /etc/postgresql/10/main/postgresql.conf 
