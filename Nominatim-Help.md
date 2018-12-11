@@ -55,7 +55,7 @@ sudo systemctl restart postgresql
 ```
 Install Maps tools
 ```
-apt-get install osmctools
+sudo apt-get install osmctools
 ```
 
 Missing Nominatim setup commands:
