@@ -150,8 +150,11 @@ sudo osmconvert us-west-latest.osm.pbf -o=west.o5m
 sudo osmconvert us-south-latest.osm.pbf -o=south.o5m
 sudo osmconvert us-midwest-latest.osm.pbf -o=midwest.o5m
 sudo osmconvert us-northeast-latest.osm.pbf -o=northeast.o5m
+
 sudo osmconvert mexico.o5m west.o5m south.o5m midwest.o5m northeast.o5m -o=us-mexico.o5m
+
 sudo osmconvert us-mexico.o5m -o=us-mexico.osm.pbf
+
 sudo cp us-mexico.osm.pbf ../build/.
 rm *
 ```
