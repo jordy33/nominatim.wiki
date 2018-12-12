@@ -76,16 +76,18 @@ sudo -u postgres createuser www-data
 ```
 Setting up the Apache Webserver
 You need to create an alias to the website directory in your apache configuration. Add a separate nominatim configuration to your webserver:
+# Warning check if the directory is : /srv/nominatim/Nominatim-3.2.0
+
 ```
 sudo tee /etc/apache2/conf-available/nominatim.conf << EOFAPACHECONF
-<Directory "$USERHOME/Nominatim/build/website">
+<Directory "/srv/nominatim/Nominatim-3.2.0/build/website">
   Options FollowSymLinks MultiViews
   AddType text/html   .php
   DirectoryIndex search.php
   Require all granted
 </Directory>
 
-Alias /nominatim $USERHOME/Nominatim/build/website
+Alias /nominatim /srv/nominatim/Nominatim-3.2.0/build/website
 EOFAPACHECONF
 ```
 ### Installing Nominatim
