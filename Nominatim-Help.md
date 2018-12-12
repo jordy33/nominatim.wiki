@@ -160,8 +160,8 @@ sudo -u postgres createuser -s root
 Initial import of the data
 To execute importing command you must change the directory to the build directory
 ```
-cd /srv/nominatim/Nominatim-3.2.0/build
-sudo ./utils/setup.php --osm-file us-mexico.osm.pbf --all 
+cd /srv/nominatim/Nominatim-3.2.0/build 
+sudo ./utils/setup.php --osm-file us-mexico.osm.pbf --all  2>&1 | tee ~/setup.log
 ```
 
 Modify nominatim permisions.
