@@ -59,6 +59,16 @@ synchronous_commit = off
 checkpoint_timeout = 4min
 checkpoint_completion_target = 0.7
 ```
+Modify for 16 Gb in Memory
+```
+shared_buffers = 1GB
+maintenance_work_mem = 5GB
+work_mem = 25MB
+effective_cache_size = 12GB
+synchronous_commit = off
+checkpoint_timeout = 5min
+checkpoint_completion_target = 0.7
+```
 Restart the postgresql service after updating this config file.
 ```
 sudo systemctl restart postgresql
