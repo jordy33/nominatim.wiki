@@ -49,25 +49,35 @@ synchronous_commit = off
 checkpoint_timeout = 2min
 checkpoint_completion_target = 0.6
 ```
+Modify for 8 Gb in Memory
+```
+shared_buffers = 1GB
+maintenance_work_mem = 5000MB
+work_mem = 24MB
+effective_cache_size = 8GB
+synchronous_commit = off
+checkpoint_timeout = 4min
+checkpoint_completion_target = 0.7
+```
 Restart the postgresql service after updating this config file.
 ```
 sudo systemctl restart postgresql
 ```
-Mimic postgress user:
-
-```
-sudo -u postgres -i
-```
-
 Check Postgres (if tune was right)
 
 ```
-psql
+sudo -u postgres psql
 ```
 
-Exit postgress
+To Exit postgress
 ```
 \q
+```
+Postgress commands
+```
+\l
+\c nominatim
+\dt
 ```
 Finally, we need to add two postgres users: one for the user that does the import and another for the webserver which should access the database for reading only:
 ```
@@ -162,8 +172,10 @@ sudo -u postgres createuser -s root
 Initial import of the data
 To execute importing command you must change the directory to the build directory
 ```
+sudo su nominatim
 cd /srv/nominatim/Nominatim-3.2.0/build 
-sudo ./utils/setup.php --osm-file us-mexico.osm.pbf --all  2>&1 | tee ~/setup.log
+sudo chmod 777 us-mexico.osm.pbf 
+./utils/setup.php --osm-file ./us-mexico.osm.pbf --all --osm2pgsql-cache 5000 2>&1 | tee ~/setup.log
 ```
 
 Modify nominatim permisions.
