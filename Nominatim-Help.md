@@ -153,7 +153,10 @@ sudo osmconvert us-mexico.o5m -o=us-mexico.osm.pbf
 sudo cp us-mexico.osm.pbf ../build/.
 rm *
 ```
-
+Create root account for import
+```
+sudo -u postgres createuser -s root
+```
 Initial import of the data
 To execute importing command you must change the directory to the build directory
 ```
