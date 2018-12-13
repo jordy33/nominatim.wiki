@@ -185,7 +185,10 @@ To execute importing command you must change the directory to the build director
 sudo su nominatim
 cd /srv/nominatim/Nominatim-3.2.0/build 
 sudo chmod 777 us-mexico.osm.pbf 
+8 Gigs
 ./utils/setup.php --osm-file ./us-mexico.osm.pbf --all --osm2pgsql-cache 5000 2>&1 | tee ~/setup.log
+16 gigs
+./utils/setup.php --osm-file ./us-mexico.osm.pbf --all --osm2pgsql-cache 14000 2>&1 | tee ~/setup.log
 ```
 
 Modify nominatim permisions.
