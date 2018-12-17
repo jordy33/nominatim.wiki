@@ -3,7 +3,7 @@
 ### Create user
 ```
 sudo adduser wsgi
-sudo usermod -aG sudo
+sudo usermod -aG sudo wsgi
 ```
 ### Installing the Required Software
 These instructions expect that you have a freshly installed Ubuntu 18.04.
