@@ -33,7 +33,7 @@ export USERHOME=/srv/nominatim
 ```
 Make sure that system servers can read from the home directory:
 ```
-chmod a+x $USERHOME
+sudo chmod a+x $USERHOME
 ```
 ### PostgreSQL tuning
 ```
