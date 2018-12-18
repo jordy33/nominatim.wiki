@@ -203,3 +203,59 @@ Enabling service
 sudo a2enconf nominatim
 sudo systemctl restart apache2
 ```
+
+### Installing with NGINX
+```
+sudo service apache2 stop
+```
+Installing NGINX and php-fpm
+```
+sudo apt-get install nginx
+sudo apt-get install php-fpm
+```
+edit :
+
+sudo vim /etc/php/7.2/fpm/pool.d/www.conf
+```
+; Comment out the tcp listener and add the unix socket
+;listen = 127.0.0.1:9000
+listen = /run/php/php7.2-fpm.sock
+
+; Ensure that the daemon runs as the correct user
+listen.owner = www-data
+listen.group = www-data
+listen.mode = 0666
+```
+Edit
+```
+sudo vim /etc/nginx/sites-available/default
+```
+Replace with:
+```
+server {
+    listen 80;
+    listen [::]:80;
+    root  /srv/nominatim/Nominatim-3.2.0/build/website;
+    index  search.php index.php index.html index.htm;
+    server_name  dwim.mx geo.dwim.mx;
+
+     client_max_body_size 100M;
+
+     location ~ /config/ {
+       deny all;
+     }
+
+    location / {
+        try_files $uri $uri/ /index.php?$args;
+    }
+    location ~ [^/]\.php(/|$) {
+        fastcgi_split_path_info ^(.+?\.php)(/.*)$;
+        if (!-f $document_root$fastcgi_script_name) {
+            return 404;
+        }
+       fastcgi_pass unix:/run/php/php7.2-fpm.sock;
+       fastcgi_index search.php;
+       include fastcgi.conf;
+    }
+}
+```
