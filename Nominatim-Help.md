@@ -196,4 +196,10 @@ Modify nominatim permisions.
 sudo -u postgres psql nominatim
 GRANT usage ON SCHEMA public TO "www-data";
 GRANT SELECT ON ALL TABLES IN SCHEMA public TO "www-data";
+
+```
+Enabling service
+```
+sudo a2enconf nominatim
+sudo systemctl restart apache2
 ```
