@@ -204,7 +204,7 @@ sudo a2enconf nominatim
 sudo systemctl restart apache2
 ```
 
-### Installing with NGINX
+### Installing with NGINX and Removing APACHE
 ```
 sudo service apache2 stop
 ```
@@ -259,3 +259,20 @@ server {
     }
 }
 ```
+Edit /etc/php/7.2/fpm/php.ini
+Replace with 
+```
+file_uploads = On
+allow_url_fopen = On
+memory_limit = 256M
+upload_max_filesize = 100M
+cgi.fix_pathinfo = 0
+max_execution_time = 360
+```
+Restart Services
+```
+sudo service php7.2-fpm restart
+sudo service nginx restart
+```
+the website should now be available at  http://localhost/.
+
