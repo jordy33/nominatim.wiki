@@ -259,6 +259,10 @@ server {
     }
 }
 ```
+Activate site for NGINX
+```
+sudo ln -s /etc/nginx/sites-available/default /etc/nginx/sites-enabled/
+```
 Edit /etc/php/7.2/fpm/php.ini
 Replace with 
 ```
