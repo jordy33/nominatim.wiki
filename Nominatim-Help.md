@@ -323,6 +323,8 @@ set mailserver smtp.gmail.com port 587
      username "ncargo3@gmail.com" password "GPS"
      using tlsv1
      with timeout 30 seconds
+
+set alert test@dwim.mx
 ```
 ### Reload Monit and Restart
 ```
