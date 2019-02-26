@@ -296,6 +296,7 @@ check process nginx with pidfile /run/nginx.pid
     stop program  = "/usr/sbin/service stop nginx"
     if cpu usage > 80% for 5 cycles then alert
     if failed port 80 protocol http then restart
+    if failed port 80 protocol http then alert
     if 5 restarts within 10 cycles then timeout                                                
 ```
 ### Create php7.2 Monitor
@@ -308,6 +309,11 @@ check process php7-fpm with pidfile /run/php/php7.2-fpm.pid
     start program = "/usr/sbin/service php7.2-fpm start" with timeout 30 seconds
     stop program  = "/usr/sbin/service php7.2-fpm stop"
     if failed unixsocket /run/php/php7.2-fpm.sock then restart
+    if failed unixsocket /run/php/php7.2-fpm.sock then alert
+```
+### Check Syntax
+```
+sudo monit -t
 ```
 ### Enable Monit monitoring at http://<ip>:2812
 ```
