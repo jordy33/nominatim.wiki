@@ -280,3 +280,34 @@ sudo service nginx restart
 ```
 the website should now be available at  http://localhost/.
 
+### Install Monit (to monitor service)
+```
+sudo apt update
+sudo apt install monit
+```
+### Create php7.2 Monitor
+```
+sudo vim /etc/monit/conf.d/php7-fpm
+```
+### Insert the following:
+```
+check process php7-fpm with pidfile /run/php/php7.2-fpm.pid
+    start program = "/usr/sbin/service php7.2-fpm start" with timeout 30 seconds
+    stop program  = "/usr/sbin/service php7.2-fpm stop"
+    if failed unixsocket /run/php/php7.2-fpm.sock then restart
+```
+### Enable Monit monitoring at http://<ip>:2812
+```
+sudo vim /etc/monitrc
+```
+### Insert The following
+```
+set httpd port 2812 address 0.0.0.0
+allow 0.0.0.0/0.0.0.0
+allow admin:"bullet"
+```
+### Reload Monit and Restart
+```
+sudo service monit reload
+sudo service monit restart
+```
