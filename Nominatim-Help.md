@@ -317,7 +317,12 @@ sudo vim /etc/monitrc
 ```
 set httpd port 2812 address 0.0.0.0
 allow 0.0.0.0/0.0.0.0
-allow admin:"bullet"
+allow admin:"GPS"
+
+set mailserver smtp.gmail.com port 587
+     username "ncargo3@gmail.com" password "GPS"
+     using tlsv1
+     with timeout 30 seconds
 ```
 ### Reload Monit and Restart
 ```
