@@ -340,3 +340,8 @@ set alert test@dwim.mx
 sudo service monit reload
 sudo service monit restart
 ```
+### Editing content of main page
+```
+sudo vim ./Nominatim-3.2.0/lib/template/includes/introduction.php
+sudo vim ./Nominatim-3.2.0/lib/template/includes/html-top-navigation.php
+```
