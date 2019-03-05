@@ -357,3 +357,16 @@ client_max_body_size 32m;
 fastcgi_buffers 8 128k;
 fastcgi_buffer_size 128k;
 ```
+
+### Setting up pool [www] parameters
+go to:
+```
+sudo vim /etc/php/7.2/fpm/pool.d/www.conf
+```
+Original Values:
+```
+pm.max_children = 5
+pm.start_servers = 2
+pm.min_spare_servers = 1
+pm.max_spare_servers = 3
+```
