@@ -381,3 +381,7 @@ Remove AWS SSM Agent
 ```
 sudo snap remove amazon-ssm-agent
 ```
+CPU Usage
+```
+top -bn 1 |grep "Cpu(s)" | awk '{print "user: " $2+$6 "% syst: " $4+$12+$14+$16 "% wait: " $10 "% idle: "$8"%   Total: " $2+$4+$6+$8+$10+$12+$14+$16 "%"}'
+```
