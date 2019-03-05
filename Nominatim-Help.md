@@ -372,10 +372,10 @@ pm.max_spare_servers = 3
 ```
 Change to:
 ```
-pm.max_children = 25
+pm.max_children = 200
 pm.start_servers = 10
 pm.min_spare_servers = 5
-pm.max_spare_servers = 20
+pm.max_spare_servers = 32
 ```
 Remove AWS SSM Agent
 ```
