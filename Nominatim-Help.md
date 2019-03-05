@@ -377,3 +377,7 @@ pm.start_servers = 10
 pm.min_spare_servers = 5
 pm.max_spare_servers = 20
 ```
+Remove AWS SSM Agent
+```
+sudo snap remove amazon-ssm-agent
+```
