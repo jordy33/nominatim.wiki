@@ -385,3 +385,33 @@ CPU Usage
 ```
 top -bn 1 |grep "Cpu(s)" | awk '{print "user: " $2+$6 "% syst: " $4+$12+$14+$16 "% wait: " $10 "% idle: "$8"%   Total: " $2+$4+$6+$8+$10+$12+$14+$16 "%"}'
 ```
+
+### Updates
+There are many different possibilities to update your Nominatim database. The following section describes how to keep it up-to-date with Pyosmium
+```
+cd /srv/nominatim/Nominatim-3.2.0/build
+pip install --user osmium
+```
+Nominatim needs a tool called pyosmium-get-updates, which comes with Pyosmium. You need to tell Nominatim where to find it. Add the following line to your settings/local.php:
+```
+sudo vim settings/local.php
+```
+Add the following
+```
+@define('CONST_Pyosmium_Binary', '/home/wsgi/.local/bin/pyosmium-get-changes');
+// base URL of the replication service
+@define('CONST_Replication_Url', 'http://download.geofabrik.de/north-america/mexico-updates');
+// How often upstream publishes diffs
+@define('CONST_Replication_Update_Interval', '86400');
+// How long to sleep if no update found yet
+@define('CONST_Replication_Recheck_Interval', '900');
+```
+To set up the update process now run the following command:
+```
+sudo ./utils/update.php --init-updates
+```
+
+The following command will keep your database constantly up to date:
+```
+./utils/update.php --import-osmosis-all
+```
