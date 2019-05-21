@@ -420,5 +420,5 @@ sudo ./utils/update.php --init-updates
 
 The following command will keep your database constantly up to date:
 ```
-./utils/update.php --import-osmosis-all
+sudo ./utils/update.php --import-osmosis-all
 ```
