@@ -377,6 +377,13 @@ pm.start_servers = 10
 pm.min_spare_servers = 5
 pm.max_spare_servers = 32
 ```
+With a 8 core server:
+```
+pm.max_children = 1764
+pm.start_servers = 32
+pm.min_spare_servers = 16
+pm.max_spare_servers = 32
+```
 Remove AWS SSM Agent
 ```
 sudo snap remove amazon-ssm-agent
