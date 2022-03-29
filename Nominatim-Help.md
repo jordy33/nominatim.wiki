@@ -99,7 +99,7 @@ You need to create an alias to the website directory in your apache configuratio
 # Warning check if the directory is : /srv/nominatim/Nominatim-3.2.0
 
 ```
-sudo tee /etc/apache2/conf-available/nominatim.conf << EOFAPACHECONF
+sudo tee /etc/apache2/sites-available/nominatim.conf << EOFAPACHECONF
 <Directory "/srv/nominatim/Nominatim-3.2.0/build/website">
   Options FollowSymLinks MultiViews
   AddType text/html   .php
@@ -109,6 +109,11 @@ sudo tee /etc/apache2/conf-available/nominatim.conf << EOFAPACHECONF
 
 Alias /nominatim /srv/nominatim/Nominatim-3.2.0/build/website
 EOFAPACHECONF
+```
+Restarting Apache
+```
+sudo a2ensite nominatim
+sudo service apache2 reload
 ```
 ### Installing Nominatim
 Building and Configuration
@@ -150,8 +155,16 @@ At this point Nominatim is installed, but first you need download the databases 
 
 Nominatim will be acessed at http://localhost/nominatim
 
-### Download Mexico and USA maps
 
+### Download only mexico
+```
+cd /srv/nominatim/Nominatim-3.2.0/build 
+sudo wget https://download.geofabrik.de/north-america/mexico-latest.osm.pbf
+sudo chmod 777 mexico-latest.osm.pbf
+```
+
+### Alternative !!! no is necessary if you did the step above
+### Download Mexico and USA maps
 ```
 sudo apt-get install osmctools
 sudo mkdir /srv/nominatim/Nominatim-3.2.0/merge
@@ -171,10 +184,12 @@ sudo osmconvert us-northeast-latest.osm.pbf -o=northeast.o5m
 sudo osmconvert mexico.o5m west.o5m south.o5m midwest.o5m northeast.o5m -o=us-mexico.o5m
 
 sudo osmconvert us-mexico.o5m -o=us-mexico.osm.pbf
-
+sudo chmod 777 us-mexico.osm.pbf 
 sudo cp us-mexico.osm.pbf ../build/.
 rm *
 ```
+
+
 Create root account for import
 ```
 sudo -u postgres createuser -s root
@@ -184,11 +199,20 @@ To execute importing command you must change the directory to the build director
 ```
 sudo su nominatim
 cd /srv/nominatim/Nominatim-3.2.0/build 
-sudo chmod 777 us-mexico.osm.pbf 
-8 Gigs
+
+Only Mexico
+8 Gigs in memory
+./utils/setup.php --osm-file ./mexico-latest.osm.pbf --all --osm2pgsql-cache 5000 2>&1 | tee ~/setup.log
+16 gigs in memory
+./utils/setup.php --osm-file ./mexico-latest.osm.pbf --all --osm2pgsql-cache 14000 2>&1 | tee ~/setup.log
+
+
+8 Gigs in memory
 ./utils/setup.php --osm-file ./us-mexico.osm.pbf --all --osm2pgsql-cache 5000 2>&1 | tee ~/setup.log
-16 gigs
+16 gigs in memory
 ./utils/setup.php --osm-file ./us-mexico.osm.pbf --all --osm2pgsql-cache 14000 2>&1 | tee ~/setup.log
+
+
 ```
 
 Modify nominatim permisions.
@@ -200,7 +224,6 @@ GRANT SELECT ON ALL TABLES IN SCHEMA public TO "www-data";
 ```
 Enabling service
 ```
-sudo a2enconf nominatim
 sudo systemctl restart apache2
 ```
 
