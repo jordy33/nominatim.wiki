@@ -453,7 +453,7 @@ Edit the file:
 ```
 sudo vim /etc/nginx/sites-available/default
 ```
-Change to port 8080 instead 80
+Change to port 8080 instead 80 in every instance
 
 And exectute
 ```
@@ -484,8 +484,20 @@ mkdir Developer
 cd Developer
 mkdir GoglandProjects
 cd GoglandProjects
-mkdir webserver
+sudo git clone https://Jordua33@bitbucket.org/dudewhereismycode/geocoder.go.git
+sudo mv geocoder.go.git webserver
 cd webserver
+git clone https://Jordua33@bitbucket.org/dudewhereismycode/geocoder.go.git
 
-
+```
+Install new webserver
+```
+cd /srv/nominatim/Nominatim-3.2.0/build
+sudo mv website/ oldwebsite
+sudo git clone https://Jordua33@bitbucket.org/dudewhereismycode/geocoder.git
+sudo mv geocoder/ website
+```
+The new webserver will be available at:
+```
+http://localhost:8080/
 ```
