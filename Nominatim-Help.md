@@ -488,7 +488,9 @@ sudo git clone https://Jordua33@bitbucket.org/dudewhereismycode/geocoder.go.git
 sudo mv geocoder.go.git webserver
 cd webserver
 ### fix webserver.go 
-### Change url with port: http://localhost:8080/geocodefarm?latitude=
+### Change url:="http://localhost:8080/geocodefarm8080/?latitude=" + latitude + "&longitude=" + longitude
+### with url:="http://localhost:8080/geocodefarm/?latitude=" + latitude + "&longitude=" + longitude
+
 go build
 sudo ./webserver
 
