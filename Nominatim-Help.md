@@ -460,3 +460,20 @@ And exectute
 sudo service php7.2-fpm restart
 sudo service nginx restart
 ```
+
+Install go version go1.12 linux/amd64
+```
+sudo apt-get update
+sudo apt-get -y upgrade
+
+cd /tmp
+wget https://dl.google.com/go/go1.12.linux-amd64.tar.gz
+sudo tar -xvf go1.12.linux-amd64.tar.gz
+sudo mv go /usr/local
+```
+Edit .basrc
+```
+export GOROOT=/usr/local/go
+export GOPATH=$HOME/Developer/GoglandProjects
+export PATH=$PATH:/usr/local/go/bin
+```
