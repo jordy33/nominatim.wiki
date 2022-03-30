@@ -487,7 +487,10 @@ cd GoglandProjects
 sudo git clone https://Jordua33@bitbucket.org/dudewhereismycode/geocoder.go.git
 sudo mv geocoder.go.git webserver
 cd webserver
-git clone https://Jordua33@bitbucket.org/dudewhereismycode/geocoder.go.git
+### fix webserver.go 
+### Change url with port: http://localhost:8080/geocodefarm?latitude=
+go build
+sudo ./webserver
 
 ```
 Install new webserver
