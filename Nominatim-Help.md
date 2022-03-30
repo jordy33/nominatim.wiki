@@ -445,3 +445,18 @@ The following command will keep your database constantly up to date:
 ```
 sudo ./utils/update.php --import-osmosis-all
 ```
+
+
+### Install go lang server to request private key
+
+Edit the file:
+```
+sudo vim /etc/nginx/sites-available/default
+```
+Change to port 8080 instead 80
+
+And exectute
+```
+sudo service php7.2-fpm restart
+sudo service nginx restart
+```
