@@ -484,7 +484,7 @@ mkdir Developer
 cd Developer
 mkdir GoglandProjects
 cd GoglandProjects
-sudo git clone https://Jordua33@bitbucket.org/dudewhereismycode/geocoder.go.git
+git clone https://Jordua33@bitbucket.org/dudewhereismycode/geocoder.go.git
 sudo mv geocoder.go.git webserver
 cd webserver
 ### fix webserver.go 
@@ -499,8 +499,8 @@ Install new webserver
 ```
 cd /srv/nominatim/Nominatim-3.2.0/build
 sudo mv website/ oldwebsite
-sudo git clone https://Jordua33@bitbucket.org/dudewhereismycode/geocoder.git
-sudo mv geocoder/ website
+sudo git clone https://Jordua33@bitbucket.org/dudewhereismycode/geocoder.html.git
+sudo mv geocoder.html/ website
 ```
 The new webserver will be available at:
 ```
