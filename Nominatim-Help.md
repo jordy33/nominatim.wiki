@@ -477,3 +477,15 @@ export GOROOT=/usr/local/go
 export GOPATH=$HOME/Developer/GoglandProjects
 export PATH=$PATH:/usr/local/go/bin
 ```
+Install webserver in go
+```
+cd 
+mkdir Developer
+cd Developer
+mkdir GoglandProjects
+cd GoglandProjects
+mkdir webserver
+cd webserver
+
+
+```
