@@ -487,10 +487,6 @@ cd GoglandProjects
 git clone https://Jordua33@bitbucket.org/dudewhereismycode/geocoder.go.git
 sudo mv geocoder.go.git webserver
 cd webserver
-### fix webserver.go 
-### Change url:="http://localhost:8080/geocodefarm8080/?latitude=" + latitude + "&longitude=" + longitude
-### with url:="http://localhost:8080/geocodefarm/?latitude=" + latitude + "&longitude=" + longitude
-
 go build
 sudo ./webserver
 
@@ -505,4 +501,26 @@ sudo mv geocoder.html/ website
 The new webserver will be available at:
 ```
 http://localhost:8080/
+```
+
+Install Supervisor
+install
+```
+sudo apt-get install supervisor
+supervisorctl start
+```
+Config /etc/supervisor/conf.d
+vim webserver.conf
+```
+[supervisord]
+logfile=webserver.log
+loglevel=debug
+nodaemon=true
+
+[program:webserver]
+command=/home/wsgi/Developer/GoglandProjects/webserver/webserver
+directory=/home/wsgi/Developer/GoglandProjects/webserver
+autostart=true
+autorestart=true
+startretries=130
 ```
