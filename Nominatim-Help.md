@@ -498,6 +498,10 @@ sudo mv website/ oldwebsite
 sudo git clone https://Jordua33@bitbucket.org/dudewhereismycode/geocoder.html.git
 sudo mv geocoder.html/ website
 ```
+Disable Apache
+```
+sudo update-rc.d apache2 disable
+```
 The new webserver will be available at:
 ```
 http://localhost:8080/
