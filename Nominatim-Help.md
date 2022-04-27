@@ -59,7 +59,7 @@ synchronous_commit = off
 checkpoint_timeout = 4min
 checkpoint_completion_target = 0.7
 ```
-Modify for 16 Gb in Memory
+Modify for 16 Gb in Memory. (This one was used)
 ```
 shared_buffers = 1GB
 maintenance_work_mem = 5GB
