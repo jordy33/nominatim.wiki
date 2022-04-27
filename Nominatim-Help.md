@@ -248,6 +248,23 @@ listen = /run/php/php7.2-fpm.sock
 listen.owner = www-data
 listen.group = www-data
 listen.mode = 0666
+
+user = www-data
+group = www-data
+
+listen = /run/php/php7.2-fpm.sock
+
+pm = dynamic
+
+pm.max_children = 1764
+
+pm.start_servers = 32
+
+pm.min_spare_servers = 16 
+
+pm.max_spare_servers = 32
+
+pm.max_requests = 500
 ```
 Edit
 ```
